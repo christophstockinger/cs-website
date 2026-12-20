@@ -1,7 +1,7 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@import "@fontsource-variable/schibsted-grotesk/wght.css";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 
 @plugin "@tailwindcss/typography";
 
@@ -15,8 +15,9 @@
  */
 @theme {
     /* Schriften */
-    --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-    --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-sans:
+        'Schibsted Grotesk Variable', 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
 
     /* Farben */
     --color-night: #0f0f0d;
