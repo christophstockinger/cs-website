@@ -31,12 +31,13 @@ class HeroSlideshow {
     constructor(root: HTMLElement) {
         this.slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slideshow-slide]'));
 
-        this.indicatorGroups = Array.from(root.querySelectorAll<HTMLElement>('[data-slideshow-indicators]')).map(
-            (group) => Array.from(group.querySelectorAll<HTMLElement>('[data-slideshow-fill]')),
-        );
+        this.indicatorGroups = Array.from(
+            root.querySelectorAll<HTMLElement>('[data-slideshow-indicators]'),
+        ).map((group) => Array.from(group.querySelectorAll<HTMLElement>('[data-slideshow-fill]')));
 
         const seconds = Number(root.dataset.slideshowInterval);
-        this.intervalMs = (Number.isFinite(seconds) && seconds > 0 ? seconds : DEFAULT_INTERVAL_SECONDS) * 1000;
+        this.intervalMs =
+            (Number.isFinite(seconds) && seconds > 0 ? seconds : DEFAULT_INTERVAL_SECONDS) * 1000;
     }
 
     start(): void {
@@ -112,6 +113,7 @@ class HeroSlideshow {
 
         // Reflow erzwingen, sonst fasst der Browser Rücksetzen und Füllen zu einem
         // Schritt zusammen und die Transition läuft nie los.
+        // oxlint-disable-next-line typescript/no-meaningless-void-operator
         void first.offsetWidth;
 
         active.forEach((fill) => {
